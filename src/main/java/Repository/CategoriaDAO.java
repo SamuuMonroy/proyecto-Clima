@@ -11,7 +11,7 @@ public class CategoriaDAO implements Serializable {
 
 	private static final long serialVersionUID = 9114894075075989610L;
 
-	public void guardar(CategoriaDAO categoria) {
+	public void guardar(Categoria categoria) {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
 			em.getTransaction().begin();
