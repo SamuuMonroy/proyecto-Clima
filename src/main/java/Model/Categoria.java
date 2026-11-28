@@ -1,5 +1,5 @@
 package Model;
-
+//Samuel Monroy - Nicolas Amaya - Brandon Romero - Esteban Abello
 import java.io.Serializable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
