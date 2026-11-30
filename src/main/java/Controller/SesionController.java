@@ -1,5 +1,5 @@
 package Controller;
-
+//Samuel Monroy - Nicolas Amaya - Brandon Romero - Esteban Abello
 import java.io.Serializable;
 
 import jakarta.enterprise.context.SessionScoped;

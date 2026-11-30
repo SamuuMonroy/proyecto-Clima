@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html	xmlns="http://www.w3.org/1999/xhtml"
+		xmlns:h="jakarta.faces.html"
+		xmlns:ui="jakarta.faces.facelets">
+		
+	<h:head>
+	
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<title>Proyecto Calidad del Aire</title>
+	</h:head>
+	
+	<h:body>
+		<div>
+			<p>Observatorio y Blog de Calidad del Aire</p>
+			<p>Noticias, artículos, monitoreo ambiental y normatividad sobre calidad del aire.</p>
+		</div>
+		
+		<div>
+			<p>Selecciona cómo deseas ingresar:</p>
+
+		<h:form id="formInicio">
+			<div>
+				<p>Modo Lector</p>
+				<p>Consulta publicaciones ordenadas de la más reciente a la más antigua, filtra por categoría y lee el detalle completo.</p>
+				<h:commandButton value="Entrar como Lector"
+					action="#{SesionBean.cambiarRolLector}" />
+			</div>
+
+			<div>
+				<p>Modo Publicador</p>
+				<p>Crea, edita y elimina noticias, artículos y recursos vinculados a categorías.</p>
+				<h:commandButton value="Entrar como Publicador"
+					action="#{SesionBean.cambiarRolPublicador}" />
+			</div>
+		</h:form>
+		</div>
+		<div>
+			<a href="lector.xhtml">Publicaciones</a>	
+		</div>
+	</h:body>
+		<ui:include src="/includes/footer.xhtml"/>	
+</html>

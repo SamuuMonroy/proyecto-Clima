@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html 	xmlns="http://www.w3.org/1999/xhtml"
+		xmlns:h="jakarta.faces.html"
+		xmlns:ui="jakarta.faces.facelets">
+		
+	<ui:composition>
+		<div>
+			<p>Observatorio de Calidad del Aire</p>
+			<a href="index.xhtml">Inicio</a>
+			<a href="lector.xhtml">Publicaciones</a>
+			<a href="admin.xhtml">Gestionar</a>
+		</div>
+		
+		<h:form id="head">
+			<div>
+				<p>Rol Actual: #{sesionBean.rol</p>
+				<h:commandButton value="Modo Lector" action="#{sesionBean.cambiarRolLector}"/>
+				<h:commandButton value="Modo Publicador" action="#{sesionBean.cambiarRolPublicador}"/>
+			</div>
+		</h:form>
+		
+	</ui:composition>
+</html>
+<!-- Samuel Monroy - Nicolas Amaya - Brandon Romero - Esteban Abello -->
