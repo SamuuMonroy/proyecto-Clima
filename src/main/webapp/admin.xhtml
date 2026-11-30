@@ -1,12 +1,115 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>Insert title here</title>
-</head>
-<body>
 
-</body>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+	<ui:composition template="/templates/layout.xhtml">
+		<ui:define name="titulo">Gestionar Publicaciones</ui:define>
+
+		<ui:define name="contenido">
+	        <p:panel header="Acceso Restringido" rendered="#{sesionBean.rol != 'PUBLICADOR'}">
+	            <p>Debes activar el Modo Publicador desde el encabezado superior para crear, editar o eliminar publicaciones.</p>
+	        </p:panel>
+
+	        <ui:fragment rendered="#{sesionBean.rol == 'PUBLICADOR'}">
+	            <h:form id="formAdmin">
+	                <p:panel header="#{publicacionBean.textoModo}">
+	                    <p:panelGrid columns="2" layout="grid" styleClass="ui-fluid">
+	
+	                        <p:outputLabel for="titulo" value="Título *" />
+	                        <p:inputText id="titulo" value="#{publicacionBean.publicacion.titulo}" maxlength="150" required="true" requiredMessage="El título es obligatorio." />
+
+	                        <p:outputLabel for="autor" value="Autor *" />
+	                        <p:inputText id="autor" value="#{publicacionBean.publicacion.autor}" maxlength="45" required="true" requiredMessage="El autor es obligatorio." />
+	
+	                        <p:outputLabel for="tipo" value="Tipo *" />
+	                        <p:selectOneMenu id="tipo" value="#{publicacionBean.publicacion.tipo}" required="true" requiredMessage="Seleccione un tipo.">
+	                            <f:selectItem itemLabel="-- Seleccione --" itemValue="" noSelectionOption="true" />
+	                            <f:selectItem itemLabel="Noticia" itemValue="Noticia" />
+	                            <f:selectItem itemLabel="Artículo" itemValue="Artículo" />
+	                            <f:selectItem itemLabel="Recurso" itemValue="Recurso" />
+	                        </p:selectOneMenu>
+	
+	                        <p:outputLabel for="categoria" value="Categoría *" />
+	                        <p:selectOneMenu id="categoria" value="#{publicacionBean.publicacion.categoria.id}" required="true" requiredMessage="Seleccione una categoría.">
+	                            <f:selectItem itemLabel="-- Seleccione --" itemValue="0" noSelectionOption="true" />
+	                            <f:selectItems value="#{categoriaController.listaCategorias}" var="cat" itemLabel="#{cat.nombre}" itemValue="#{cat.id}" />
+	                        </p:selectOneMenu>
+	
+	                        <p:outputLabel for="resumen" value="Resumen *" />
+	                        <p:inputTextarea id="resumen" value="#{publicacionBean.publicacion.resumen}"
+	                                         rows="2" maxlength="250" required="true"
+	                                         requiredMessage="El resumen es obligatorio." />
+	
+	                        <p:outputLabel for="contenido" value="Contenido completo *" />
+	                        <p:inputTextarea id="contenido" value="#{publicacionBean.publicacion.contenido}" rows="5" required="true" requiredMessage="El contenido es obligatorio." />
+	
+	                        <p:outputLabel for="enlace" value="Enlace externo (opcional)" />
+	                        <p:inputText id="enlace" value="#{publicacionBean.publicacion.enlace}" maxlength="255" placeholder="https://..." />
+	
+	                        <p:outputLabel for="imagen" value="URL de imagen (opcional)" />
+	                        <p:inputText id="imagen" value="#{publicacionBean.publicacion.imagen}" maxlength="255" placeholder="https://..." />
+	
+	                    </p:panelGrid>
+	
+	                    <p:messages id="mensajes" showDetail="true" closable="true" />
+	
+	                    <div>
+	                        <p:commandButton value="#{publicacionBean.textoBotonGuardar}"
+	                                         action="#{publicacionBean.guardar_Actualizar}"
+	                                         update=":formAdmin :formTabla" />
+	                        <p:commandButton value="Limpiar / Cancelar"
+	                                         action="#{publicacionBean.limpiarFormulario}"
+	                                         process="@this"
+	                                         update=":formAdmin"
+	                                         resetValues="true" />
+	                    </div>
+	                </p:panel>
+	            </h:form>
+	
+	            <h:form id="formTabla">
+	                <p:panel header="Publicaciones Registradas">
+	                    <p:dataTable var="item" value="#{publicacionBean.listaPublicaciones}" paginator="true" rows="8" emptyMessage="No hay publicaciones.">
+	                        <p:column headerText="ID">
+	                            <p>#{item.id}</p>
+	                        </p:column>
+	                        
+	                        <p:column headerText="Título">
+	                            <p>#{item.titulo}</p>
+	                        </p:column>
+	                        
+	                        <p:column headerText="Tipo">
+	                            <p>#{item.tipo}</p>
+	                        </p:column>
+	                        
+	                        <p:column headerText="Categoría">
+	                            <p>#{item.categoria.nombre}</p>
+	                        </p:column>
+	                        
+	                        <p:column headerText="Autor">
+	                            <p>#{item.autor}</p>
+	                        </p:column>
+	                        
+	                        <p:column headerText="Fecha">
+	                            <p>#{item.fechaPublicacion}</p>
+	                        </p:column>
+	                        
+	                        <p:column headerText="Acciones">
+	                            <p:commandButton value="Editar" action="#{publicacionBean.prepararEdicion(item)}" update=":formAdmin" resetValues="true" />
+	                            <p:commandButton value="Eliminar" action="#{publicacionBean.eliminar(item.id)}" update=":formTabla :formAdmin" />
+	                        </p:column>
+	                        
+	                    </p:dataTable>
+	                </p:panel>
+	            </h:form>
+	        </ui:fragment>
+    	</ui:define>
+	</ui:composition>
+	
 </html>
 <!-- Samuel Monroy - Nicolas Amaya - Brandon Romero - Esteban Abello -->

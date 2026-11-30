@@ -1,5 +1,5 @@
 package Controller;
-
+//Samuel Monroy - Nicolas Amaya - Brandon Romero - Esteban Abello
 import java.io.Serializable;
 import java.util.List;
 
@@ -27,9 +27,7 @@ public class PublicacionController implements Serializable {
 	private int categoriaFiltroId;
 	private int modoEdicion;
 	
-	public PublicacionController(PublicacionService pService, SesionController sesionBean, Publicacion publicacion,
-			Publicacion publicacionSeleccionada, List<Publicacion> listaPublicaciones, int categoriaFiltroId,
-			int modoEdicion) {
+	public PublicacionController(PublicacionService pService, SesionController sesionBean, Publicacion publicacion, Publicacion publicacionSeleccionada, List<Publicacion> listaPublicaciones, int categoriaFiltroId, int modoEdicion) {
 		super();
 		this.pService = pService;
 		this.sesionBean = sesionBean;
@@ -63,6 +61,12 @@ public class PublicacionController implements Serializable {
 	}
 
 	public Publicacion getPublicacion() {
+		if (publicacion == null) {
+			publicacion = new Publicacion();
+		}
+		if (publicacion.getCategoria() == null) {
+			publicacion.setCategoria(new Categoria());
+		}
 		return publicacion;
 	}
 
@@ -129,12 +133,14 @@ public class PublicacionController implements Serializable {
 		if (!"SI".equals(paraPublicar())) {
 			return;
 		}
+		
 		if (modoEdicion == 1) {
 			pService.actualizar(publicacion);
 		} else {
 			pService.guardar(publicacion);
 		}
 		cargarPublicaciones();
+		limpiarFormulario();
 	}
 
 	public void prepararEdicion(Publicacion pub) {
@@ -153,8 +159,32 @@ public class PublicacionController implements Serializable {
 		cargarPublicaciones();
 	}
 	
+	public void limpiarFormulario() {
+		publicacion = new Publicacion();
+		publicacion.setCategoria(new Categoria());
+		modoEdicion = 0;
+	}
+
+	public void verDetalle(Publicacion pub) {
+		publicacionSeleccionada = pub;
+	}
+
 	public String volverALector() {
 		cargarPublicaciones();
 		return "lector";
+	}
+	
+	public String getTextoModo() {
+	    if (modoEdicion == 1) {
+	        return "Editar Publicación";
+	    }
+	    return "Nueva Publicación";
+	}
+
+	public String getTextoBotonGuardar() {
+	    if (modoEdicion == 1) {
+	        return "Actualizar Publicación";
+	    }
+	    return "Guardar Publicación";
 	}
 }

@@ -2,42 +2,84 @@
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-<html 	xmlns="http://www.w3.org/1999/xhtml"
-		xmlns:h="jakarta.faces.html"
-		xmlns:f="jakarta.faces.core"		
-		xmlns:ui="jakarta.faces.facelets">
-		
-	<ui:composition template="/layout.xhtml">
-		<ui:define name="titulo">Publicaciones. Proyecto Calidad del Aire</ui:define>
-	
-		<ui:define name="contenido">
-			<div>
-				<p>Publicaciones sobre Calidad del Aire</p>
-				<p>Noticias, artículos y recursos ordenados de la más reciente a la más antigua.</p>
-			</div>
-	
-			<h:form id="formFiltro">
-				<div>
-					<p>Filtrar por categoría o fuente:</p>
-				</div>
-			</h:form>
-	
-			<hr />
-	
-			<h:form id="formPublicaciones">
-				<ui:repeat value="#{publicacionBean.listaPublicaciones}" var="pub">
-					<div>
-						<p>#{pub.titulo}</p>
-						<p>Categoría: #{pub.categoria.nombre}</p>
-						<p>Fecha: #{pub.fechaPublicacion}</p>
-						<p>#{pub.resumen}</p>
-						<h:commandButton value="Ver detalle"
-							action="#{publicacionBean.verDetalle(pub)}" />
-					</div>
-					<hr />
-				</ui:repeat>
-			</h:form>
-		</ui:define>
-	</ui:composition>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition template="/templates/layout.xhtml">
+        <ui:define name="titulo">Publicaciones - Proyecto Calidad del Aire</ui:define>
+
+        <ui:define name="contenido">
+            <h:form id="formFiltro">
+                <p:panel header="Publicaciones sobre Calidad del Aire" styleClass="espacio filtro">
+                    <p>Noticias, artículos y recursos ordenados de la más reciente a la más antigua.</p>
+                    <p:outputLabel for="catFiltro" value="Filtrar por categoría o fuente: " />
+                    <p:selectOneMenu id="catFiltro" value="#{publicacionBean.categoriaFiltroId}">
+                        <f:selectItem itemLabel="-- Todas las categorías --" itemValue="0" />
+                        <f:selectItems value="#{categoriaController.listaCategorias}"
+                                       var="cat"
+                                       itemLabel="#{cat.nombre}"
+                                       itemValue="#{cat.id}" />
+                        <p:ajax listener="#{publicacionBean.cargarPublicaciones}" update=":formPublicaciones" />
+                    </p:selectOneMenu>
+                </p:panel>
+            </h:form>
+
+            <h:form id="formPublicaciones">
+                <p:dataGrid var="pub"
+                            styleClass="lista-pub"
+                            value="#{publicacionBean.listaPublicaciones}"
+                            columns="3"
+                            rows="6"
+                            paginator="true"
+                            paginatorPosition="bottom"
+                            emptyMessage="No se encontraron publicaciones para esta categoría.">
+                    <p:card>
+                        <f:facet name="header">
+                            <h:graphicImage value="#{pub.imagen}" />
+                        </f:facet>
+
+                        <f:facet name="title">
+                            <p>#{pub.tipo}</p>
+                            <p>#{pub.titulo}</p>
+                        </f:facet>
+
+                        <f:facet name="subtitle">
+                            <p>Categoría: #{pub.categoria.nombre}</p>
+                            <p>Fecha: #{pub.fechaPublicacion} | Por: #{pub.autor}</p>
+                        </f:facet>
+
+                        <p>#{pub.resumen}</p>
+
+                        <f:facet name="footer">
+                            <p:commandButton value="Ver detalle"
+                                             icon="pi pi-search-plus"
+                                             action="#{publicacionBean.verDetalle(pub)}"
+                                             oncomplete="PF('dlgDetalle').show()"
+                                             update=":formDetalle:panelDetalle" />
+                        </f:facet>
+                    </p:card>
+                </p:dataGrid>
+            </h:form>
+
+            <h:form id="formDetalle">
+                <p:dialog header="Detalle de la Publicación" widgetVar="dlgDetalle" modal="true" width="650" responsive="true">
+                    <p:outputPanel id="panelDetalle">
+                        <p>#{publicacionBean.publicacionSeleccionada.tipo}</p>
+                        <p>#{publicacionBean.publicacionSeleccionada.titulo}</p>
+                        <p>Autor: #{publicacionBean.publicacionSeleccionada.autor}</p>
+                        <p>Categoría: #{publicacionBean.publicacionSeleccionada.categoria.nombre}</p>
+                        <p>Fecha: #{publicacionBean.publicacionSeleccionada.fechaPublicacion}</p>
+                        <hr />
+                        <p>#{publicacionBean.publicacionSeleccionada.contenido}</p>
+                        <hr />
+                        <p>Enlace / Fuente: #{publicacionBean.publicacionSeleccionada.enlace}</p>
+                    </p:outputPanel>
+                </p:dialog>
+            </h:form>
+        </ui:define>
+    </ui:composition>
 </html>
 <!-- Samuel Monroy - Nicolas Amaya - Brandon Romero - Esteban Abello -->

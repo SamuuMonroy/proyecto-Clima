@@ -3,24 +3,36 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
 <html 	xmlns="http://www.w3.org/1999/xhtml"
-		xmlns:h="jakarta.faces.html"
-		xmlns:ui="jakarta.faces.facelets">
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:p="http://primefaces.org/ui">
 		
 	<ui:composition>
-		<div>
-			<p>Observatorio de Calidad del Aire</p>
-			<a href="index.xhtml">Inicio</a>
-			<a href="lector.xhtml">Publicaciones</a>
-			<a href="admin.xhtml">Gestionar</a>
-		</div>
-		
-		<h:form id="head">
-			<div>
-				<p>Rol Actual: #{sesionBean.rol</p>
-				<h:commandButton value="Modo Lector" action="#{sesionBean.cambiarRolLector}"/>
-				<h:commandButton value="Modo Publicador" action="#{sesionBean.cambiarRolPublicador}"/>
-			</div>
-		</h:form>
+		<h:panelGroup layout="block" styleClass="banner">
+	        <h:panelGroup layout="block">
+	            <h1>Observatorio de Calidad del Aire</h1>
+	            <p>Proyecto</p>
+	        </h:panelGroup>
+
+	        <h:form id="head" styleClass="caja-rol">
+	            <h:panelGroup layout="block" styleClass="fila-rol">
+	                <p>Rol Actual: <h:outputText value="#{sesionBean.rol}" /></p>
+	            </h:panelGroup>
+	            <p:commandButton value="Modo Lector"
+	            				 icon="pi pi-book"
+	            				 ajax="false"
+	            				 actionListener="#{sesionBean.cambiarRolLector}"
+	            				 action="lector"
+	            				 styleClass="ui-button-secondary ui-button-sm" />
+	            
+	            <p:commandButton value="Modo Publicador"
+	            				 icon="pi pi-user-edit"
+	            				 ajax="false"
+	            				 actionListener="#{sesionBean.cambiarRolPublicador}"
+	            				 action="admin"
+	            				 styleClass="ui-button-warning ui-button-sm" />
+	        </h:form>
+    	</h:panelGroup>
 		
 	</ui:composition>
 </html>

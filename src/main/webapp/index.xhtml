@@ -1,45 +1,59 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
 
-<html	xmlns="http://www.w3.org/1999/xhtml"
-		xmlns:h="jakarta.faces.html"
-		xmlns:ui="jakarta.faces.facelets">
-		
-	<h:head>
-	
-		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-		<title>Proyecto Calidad del Aire</title>
-	</h:head>
-	
-	<h:body>
-		<div>
-			<p>Observatorio y Blog de Calidad del Aire</p>
-			<p>Noticias, artículos, monitoreo ambiental y normatividad sobre calidad del aire.</p>
-		</div>
-		
-		<div>
-			<p>Selecciona cómo deseas ingresar:</p>
+    <ui:composition template="/templates/layout.xhtml">
+        <ui:define name="titulo">Inicio</ui:define>
 
-		<h:form id="formInicio">
-			<div>
-				<p>Modo Lector</p>
-				<p>Consulta publicaciones ordenadas de la más reciente a la más antigua, filtra por categoría y lee el detalle completo.</p>
-				<h:commandButton value="Entrar como Lector"
-					action="#{sesionBean.cambiarRolLector}" />
-			</div>
+        <ui:define name="encabezado"></ui:define>
 
-			<div>
-				<p>Modo Publicador</p>
-				<p>Crea, edita y elimina noticias, artículos y recursos vinculados a categorías.</p>
-				<h:commandButton value="Entrar como Publicador"
-					action="#{sesionBean.cambiarRolPublicador}" />
-			</div>
-		</h:form>
-		</div>
-		<div>
-			<a href="lector.xhtml">Publicaciones</a>	
-		</div>
-	</h:body>
-		<ui:include src="/includes/footer.xhtml"/>	
+        <ui:define name="contenido">
+            <p:panel header="Bienvenido al Observatorio y Blog de Calidad del Aire (Colombia / Bogotá)" styleClass="espacio">
+                <p>Plataforma informativa dedicada a la divulgación de noticias, artículos científicos y recursos técnicos sobre el monitoreo atmosférico
+                (RMCAB, SISAIRE), fuentes de emisión y normatividad ambiental vigente en Colombia.</p>
+            </p:panel>
+
+            <h:form id="formInicio">
+                <h:panelGroup layout="block" styleClass="grid-2">
+                    <p:card>
+                        <f:facet name="title">
+                            <i class="pi pi-eye"></i> Modo Lector
+                        </f:facet>
+
+                        <p>Consulta publicaciones ordenadas de la más reciente a la más antigua, filtra por categoría o fuente y lee el detalle completo de cada entrada.</p>
+
+                        <f:facet name="footer">
+                            <p:commandButton value="Entrar como Lector"
+                                             icon="pi pi-arrow-right"
+                                             actionListener="#{sesionBean.cambiarRolLector}"
+                                             action="/lector.xhtml?faces-redirect=true"
+                                             ajax="false" />
+                        </f:facet>
+                    </p:card>
+
+                    <p:card>
+                        <f:facet name="title">
+                            <i class="pi pi-pencil"></i> Modo Publicador
+                        </f:facet>
+
+                        <p>Crea, edita y elimina noticias, artículos y recursos vinculados a las categorías del observatorio ambiental.</p>
+
+                        <f:facet name="footer">
+                            <p:commandButton value="Entrar como Publicador"
+                                             icon="pi pi-cog"
+                                             actionListener="#{sesionBean.cambiarRolPublicador}"
+                                             action="/admin.xhtml?faces-redirect=true"
+                                             styleClass="ui-button-success"
+                                             ajax="false" />
+                        </f:facet>
+                    </p:card>
+                </h:panelGroup>
+            </h:form>
+        </ui:define>
+    </ui:composition>
 </html>
+<!-- Samuel Monroy - Nicolas Amaya - Brandon Romero - Esteban Abello -->
