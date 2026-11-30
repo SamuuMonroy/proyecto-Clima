@@ -13,7 +13,7 @@ public class JPAUtil {
     static {
         try {
             // Debe coincidir exactamente con el 'name' de tu persistence-unit
-            factory = Persistence.createEntityManagerFactory("BibliotecaMonroyJSF_BEAN_JPA");
+            factory = Persistence.createEntityManagerFactory("proyFinal");
         } catch (Throwable ex) {
             System.err.println("Error inicializando el EntityManagerFactory: " + ex);
             throw new ExceptionInInitializerError(ex);
@@ -32,3 +32,4 @@ public class JPAUtil {
         }
     }
 }
+//Samuel Monroy - Nicolas Amaya - Brandon Romero - Esteban Abello

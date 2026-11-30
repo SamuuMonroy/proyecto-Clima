@@ -6,5 +6,38 @@
 		xmlns:h="jakarta.faces.html"
 		xmlns:f="jakarta.faces.core"		
 		xmlns:ui="jakarta.faces.facelets">
-
+		
+	<ui:composition template="/layout.xhtml">
+		<ui:define name="titulo">Publicaciones. Proyecto Calidad del Aire</ui:define>
+	
+		<ui:define name="contenido">
+			<div>
+				<p>Publicaciones sobre Calidad del Aire</p>
+				<p>Noticias, artículos y recursos ordenados de la más reciente a la más antigua.</p>
+			</div>
+	
+			<h:form id="formFiltro">
+				<div>
+					<p>Filtrar por categoría o fuente:</p>
+				</div>
+			</h:form>
+	
+			<hr />
+	
+			<h:form id="formPublicaciones">
+				<ui:repeat value="#{publicacionBean.listaPublicaciones}" var="pub">
+					<div>
+						<p>#{pub.titulo}</p>
+						<p>Categoría: #{pub.categoria.nombre}</p>
+						<p>Fecha: #{pub.fechaPublicacion}</p>
+						<p>#{pub.resumen}</p>
+						<h:commandButton value="Ver detalle"
+							action="#{publicacionBean.verDetalle(pub)}" />
+					</div>
+					<hr />
+				</ui:repeat>
+			</h:form>
+		</ui:define>
+	</ui:composition>
 </html>
+<!-- Samuel Monroy - Nicolas Amaya - Brandon Romero - Esteban Abello -->
