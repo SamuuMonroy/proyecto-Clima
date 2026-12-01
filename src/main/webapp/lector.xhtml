@@ -46,6 +46,13 @@
                             <p>#{pub.titulo}</p>
                         </f:facet>
 
+
+<p:column headerText="Fecha">
+    <p>
+        <h:outputText value="#{item.fechaPublicacion.toLocalDate()}" rendered="#{not empty item.fechaPublicacion}" />
+    </p>
+</p:column>
+
                         <f:facet name="subtitle">
                             <p>Categoría: #{pub.categoria.nombre}</p>
                             <p>Fecha: #{pub.fechaPublicacion} | Por: #{pub.autor}</p>

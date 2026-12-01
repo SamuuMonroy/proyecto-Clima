@@ -14,9 +14,9 @@ import jakarta.persistence.Table;
 @Table(name = "publicacion")
 public class Publicacion extends DatosPublicacion {
 
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = -2950526301891383457L;
 
-    @Id
+	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private int id;

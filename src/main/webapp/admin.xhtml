@@ -96,8 +96,8 @@
 	                        </p:column>
 	                        
 	                        <p:column headerText="Fecha">
-	                            <p>#{item.fechaPublicacion}</p>
-	                        </p:column>
+							    <p><h:outputText value="#{item.fechaPublicacion.toLocalDate()}" rendered="#{not empty item.fechaPublicacion}" /></p>
+							</p:column>
 	                        
 	                        <p:column headerText="Acciones">
 	                            <p:commandButton value="Editar" action="#{publicacionBean.prepararEdicion(item)}" update=":formAdmin" resetValues="true" />

@@ -7,10 +7,12 @@ import Model.Categoria;
 import Model.Publicacion;
 import Service.PublicacionService;
 import jakarta.annotation.PostConstruct;
+import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 @Named("publicacionBean")
+@ViewScoped
 public class PublicacionController implements Serializable {
 
 	private static final long serialVersionUID = -551890330881429001L;
